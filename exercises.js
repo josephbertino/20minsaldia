@@ -17,7 +17,7 @@
 //            kb      Pesa rusa                  kbm    Pesa rusa
 //            kbmn    Pesa rusa o mancuernas     kbmm   Pesa rusa o mancuernas
 //            kb2     2 pesas rusas o mancuernas mn     Mancuernas
-//            bot     Botellas con agua          silla  Silla
+//            silla   Silla
 //            chm     Chaleco con peso           ban    Banda de resistencia
 //            bar     Barra de dominadas         barch  Barra + chaleco
 //            mesa    Barra o escritorio firme
@@ -33,11 +33,10 @@ const YT = 'https://www.youtube.com/';
 
 const EXERCISES = {
   push: [
-    ['Elevaciones frontales con botellas', 'HF', '0', 'bot', YT + 'watch?v=990t1zMfVko&t=5s'],
-    ['Press de hombro con botellas', 'HF+Tr', '0', 'bot', YT + 'watch?v=7UtpqhVAK_k', 1],
+    ['Elevaciones frontales con mancuernas', 'HF', '0', 'mn', YT + 'watch?v=990t1zMfVko&t=5s'],
+    ['Press de hombro con mancuernas', 'HF+Tr', '0', 'mn', YT + 'watch?v=7UtpqhVAK_k', 1],
     ['Flexiones abiertas con rodillas en piso', 'Pe', '0', '', YT + 'shorts/zwb_m6n-qbo'],
     ['Flexiones abiertas en pared', 'Pe', '0', '', 'https://fitwill.app/es/exercise/2740/wide-push-up-wall/'],
-    ['Pec fly en piso con botellas', 'Pe', '0', 'bot', YT + 'watch?v=JXfWvhWLIyM'],
     ['Flexión con rodillas en piso', 'Pe+Tr', '0', '', YT + 'shorts/YN5pE2JmzHM', 1],
     ['Flexión en pared', 'Pe+Tr', '0', '', YT + 'shorts/p8ZpiJTMKew', 1],
     ['Plancha alta a baja de rodillas', 'Tr+Co', '0', '', YT + 'watch?v=B6WKjq2qck0'],
@@ -64,8 +63,8 @@ const EXERCISES = {
     ['Press de piso con agarre de presión (pesa rusa)', 'Pe', '123', 'kb', YT + 'shorts/bcLoDQuB_KI']
   ],
   pull: [
-    ['Elevaciones laterales con botellas', 'HL', '0', 'bot', YT + 'watch?v=NX4twx9uRok', 1],
-    ['Curl de bíceps elevado con botellas', 'HL+Bi', '0', 'bot', YT + 'watch?v=mmH9fT6YRas'],
+    ['Elevaciones laterales con mancuernas', 'HL', '0', 'mn', YT + 'watch?v=NX4twx9uRok', 1],
+    ['Curl de bíceps elevado con mancuernas', 'HL+Bi', '0', 'mn', YT + 'watch?v=mmH9fT6YRas'],
     ['Remo inclinado con pesa rusa', 'Es+Bi', '01', 'kb', YT + 'watch?v=vjM-TVScoao', 1],
     ['Ángeles invertidos', 'Es', '01', '', YT + 'shorts/04RaU03kgEI'],
     ['Superman con jalón', 'Es+Co', '01', 'nom', YT + 'watch?v=XMvTVF6IqP0'],
@@ -89,7 +88,7 @@ const EXERCISES = {
     ['Elevación lateral a una mano con pesa rusa', 'HL', '123', 'kb', YT + 'watch?v=D3K6acqhHpQ'],
     ['Elevación lateral inclinada con pesa rusa', 'HL', '23', 'kb', YT + 'watch?v=iywNsBvOY-g'],
     ['Remo renegado a una mano con pesa rusa', 'Es+Co', '23', 'kb', YT + 'shorts/6rWeJh_e2jA'],
-    ['Superman con botellas', 'Es+Co', '23', 'bot', YT + 'watch?v=G9OUDfToG0A'],
+    ['Superman con mancuernas', 'Es+Co', '23', 'mn', YT + 'watch?v=G9OUDfToG0A'],
     ['Dominada con elevación de rodillas', 'Es+Co', '23', 'bar', YT + 'watch?v=3k6CuDOgg6k'],
     ['Curl concentrado a una mano con pesa rusa', 'Bi', '123', 'kb', YT + 'watch?v=ik3rx5ncFMI'],
     ['Curl isométrico a 90° (30 s)', 'Bi', '23', 'kb', YT + 'watch?v=UUCCPX2CoBU'],
