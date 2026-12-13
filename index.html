@@ -327,7 +327,9 @@
   const TPL = {
     push:   [['Pe+Tr', 'Co', 'HF+Tr', 'Pe', 'HF+Tr'], ['Pe+Tr', 'HF', 'Co', 'HF+Tr', 'Pe'], ['Pe+HF', 'Tr', 'Pe', 'Tr+Co', 'HF']],
     pull:   [['Es+Bi', 'HL', 'Co', 'Es+Bi', 'HL'], ['Es+Bi', 'HL', 'Es+Co', 'Bi', 'HL'], ['Es+Bi', 'Co', 'HL+Bi', 'Es', 'HL']],
-    pierna: [['Gl+Is', 'Cu', 'Co', 'Gl+Is', 'Cu+Ge'], ['Gl+Is', 'Cu+Ge', 'Gl+Co', 'Cu', 'Gl+Is'], ['Cu+Gl', 'Ge+Co', 'Gl+Is', 'Cu', 'Gl+Is']]
+    pierna: [['Gl+Is', 'Cu', 'Co', 'Gl+Is', 'Cu+Ge'], ['Gl+Is', 'Cu+Ge', 'Gl+Co', 'Cu', 'Gl+Is'], ['Cu+Gl', 'Ge+Co', 'Gl+Is', 'Cu', 'Gl+Is']],
+    // Core day: every slot comes from the Core library. Fr = Frente, Cs = Costados.
+    core:   [['Fr', 'Cs', 'Fr', 'Cs', 'Fr'], ['Cs', 'Fr', 'Cs', 'Fr', 'Cs'], ['Fr', 'Cs', 'Fr', 'Fr', 'Cs']]
   };
   const WARM_UPPER = 'https://www.instagram.com/reel/DdtvKa0x4_M/';
   const WARM_LEGS = YT + 'shorts/VHkqEiJvtHQ';
@@ -336,6 +338,7 @@
     push:   { label: 'Push',    mode: 'rounds', warm: WARM_UPPER },
     pull:   { label: 'Pull',    mode: 'rounds', warm: WARM_UPPER },
     pierna: { label: 'Pierna',  mode: 'rounds', warm: WARM_LEGS },
+    core:   { label: 'Core',    mode: 'rounds', warm: WARM_UPPER },
     reto:   { label: 'Reto 20', mode: 'amrap',  warm: WARM_RETO, warmNote: 'Skip the last exercise in the video.' },
     cindy:  { label: 'Cindy',   mode: 'amrap',  warm: WARM_RETO, warmNote: 'Skip the last exercise in the video.' }
   };
