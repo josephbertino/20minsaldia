@@ -143,7 +143,6 @@
   .ex { flex: 1; min-width: 0; }
   .exname { font-size: 15.5px; line-height: 1.35; letter-spacing: -.005em; }
   .exname .reps { color: var(--work); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .exname .star { color: var(--work); font-size: 11px; opacity: .8; }
   .meta {
     display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px;
     font-size: 11.5px; color: var(--muted);
@@ -345,9 +344,9 @@
 
   const LIB = {}, BYKEY = {};
   Object.entries(RAW).forEach(([cat, rows]) => {
-    LIB[cat] = rows.map(([name, m, lv, eq, url, star]) => {
+    LIB[cat] = rows.map(([name, m, lv, eq, url]) => {
       const hs = name.match(/\((\d+) s\)/);   // timed holds have their length in the name, e.g. "(45 s)"
-      const ex = { key: cat + '|' + name, cat, name, m: m.split('+'), lv: [...lv].map(Number), eq, url, star: !!star,
+      const ex = { key: cat + '|' + name, cat, name, m: m.split('+'), lv: [...lv].map(Number), eq, url,
                    iso: !!hs, secs: hs ? +hs[1] : 0, short: name.replace(/\s*\(\d+ s\)/, '') };
       BYKEY[ex.key] = ex;
       return ex;
@@ -534,8 +533,7 @@
         : '<a class="ib yt" href="' + esc(ex.url) + '" target="_blank" rel="noopener" aria-label="Open video">' + ICON_PLAY + '</a>';
       const swap = canSwap ? '<button class="ib swap" data-i="' + i + '" aria-label="Swap exercise">' + ICON_SWAP + '</button>' : '';
       return '<li><div class="row"><span class="n">' + (i + 1) + '</span><div class="ex">' +
-        '<div class="exname">' + (qty(it) ? '<span class="reps">' + qty(it) + '</span> ' : '') + esc(it.secs ? ex.short : ex.name) +
-        (ex.star ? ' <span class="star" title="Recomendado en la guía">★</span>' : '') + '</div>' +
+        '<div class="exname">' + (qty(it) ? '<span class="reps">' + qty(it) + '</span> ' : '') + esc(it.secs ? ex.short : ex.name) + '</div>' +
         '<div class="meta">' + tags + dots + '<span>' + esc(EQUIP[ex.eq][0]) + '</span></div>' + adj +
         '</div>' + vid + swap + '</div><div class="video" hidden></div></li>';
     }).join('');
