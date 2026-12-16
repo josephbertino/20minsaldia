@@ -353,12 +353,12 @@
     });
   });
 
-  // Distributions (sección 4.2): each column of the guide's table is one option, rows are slot order.
-  // 'Co' alone = one exercise from the Core library.
+  // Distributions: three options per day, adapted from the guide's table (sección 4.2).
+  // 'Co' = one exercise from the Core library. On Push, Pull and Pierna, exercise 3 always includes Core.
   const TPL = {
-    push:   [['Pe+Tr', 'Co', 'HF+Tr', 'Pe', 'HF+Tr'], ['Pe+Tr', 'HF', 'Co', 'HF+Tr', 'Pe'], ['Pe+HF', 'Tr', 'Pe', 'Tr+Co', 'HF']],
-    pull:   [['Es+Bi', 'HL', 'Co', 'Es+Bi', 'HL'], ['Es+Bi', 'HL', 'Es+Co', 'Bi', 'HL'], ['Es+Bi', 'Co', 'HL+Bi', 'Es', 'HL']],
-    pierna: [['Gl+Is', 'Cu', 'Co', 'Gl+Is', 'Cu+Ge'], ['Gl+Is', 'Cu+Ge', 'Gl+Co', 'Cu', 'Gl+Is'], ['Cu+Gl', 'Ge+Co', 'Gl+Is', 'Cu', 'Gl+Is']],
+    push:   [['Pe+Tr', 'HF+Tr', 'Co', 'Pe', 'HF+Tr'], ['Pe+Tr', 'HF', 'Co', 'HF+Tr', 'Pe'], ['Pe+HF', 'Tr', 'Tr+Co', 'Pe', 'HF']],
+    pull:   [['Es+Bi', 'HL', 'Co', 'Es+Bi', 'HL'], ['Es+Bi', 'HL', 'Es+Co', 'Bi', 'HL'], ['Es+Bi', 'HL+Bi', 'Co', 'Es', 'HL']],
+    pierna: [['Gl+Is', 'Cu', 'Co', 'Gl+Is', 'Cu+Ge'], ['Gl+Is', 'Cu+Ge', 'Gl+Co', 'Cu', 'Gl+Is'], ['Cu+Gl', 'Gl+Is', 'Ge+Co', 'Cu', 'Gl+Is']],
     // Core day: every slot comes from the Core library. Fr = Frente, Cs = Costados.
     core:   [['Fr', 'Cs', 'Fr', 'Cs', 'Fr'], ['Cs', 'Fr', 'Cs', 'Fr', 'Cs'], ['Fr', 'Cs', 'Fr', 'Fr', 'Cs']]
   };
@@ -405,6 +405,11 @@
     } else {
       const want = slot.split('+'), pool = LIB[cat].filter(hasGear);
       const exact = free(pool.filter(e => sameSet(e.m, want)));
+      // A combined Core slot (e.g. Ge+Co) with nothing available uses the Core library, so it always includes Core.
+      if (!exact.length && want.includes('Co')) {
+        const co = choose('Co', cat, zone, used, avoid);
+        if (co) return Object.assign(co, { slot });
+      }
       const near = free(pool.filter(e => e.m.some(x => want.includes(x))));
       tiers = [exact.filter(e => lvOk(e) && !avoid.has(e.key)), exact.filter(lvOk), nearest(exact),
                near.filter(lvOk), nearest(near), pool];
