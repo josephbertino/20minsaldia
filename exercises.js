@@ -3,7 +3,7 @@
 // Each exercise is one row:
 //   ['Name', 'Muscles', 'Levels', 'Equipment', 'Video'],
 //
-// Name       A name with seconds in it, like "(45 s)", is a timed hold of that length.
+// Name       Exercise name
 // Muscles    Codes joined with +, e.g. 'Cu+Gl'. To fill a slot, they must match it exactly.
 //            Pe Pecho, Tr Tríceps, HF Hombro (F), HL Hombro (L), Bi Bíceps, Es Espalda,
 //            Co Core, Cu Cuádriceps, Gl Glúteos, Is Isquiotibiales, Ge Gemelos.
@@ -58,7 +58,8 @@ const EXERCISES = {
     ['Flexión en pica con pies elevados', 'HF+Tr', '3', '', YT + 'shorts/xk4NBMP1IJM'],
     ['Flexión de arquero', 'Pe+Tr', '3', '', YT + 'shorts/Ebu9H5yQEbY'],
     ['Flexión declinada (pies en la silla)', 'Pe+HF', '23', 'silla', YT + 'shorts/x3XztsyxHp4'],
-    ['Elevación frontal isométrica con pesa rusa (45 s)', 'HF', '0123', 'kb', YT + 'watch?v=7Bg8_IPzTyo'],
+    ['Elevación frontal isométrica con pesa rusa (hold)', 'HF', '0123', 'kb', YT + 'watch?v=7Bg8_IPzTyo'],
+    ['Elevación frontal isométrica con pesa rusa', 'HF', '0123', 'kb', YT + 'shorts/h9xfpTrAvkE'],
     ['Press de piso con agarre de presión (pesa rusa)', 'Pe', '0123', 'kb', YT + 'shorts/bcLoDQuB_KI']
   ],
   pull: [
@@ -90,7 +91,7 @@ const EXERCISES = {
     ['Superman con mancuernas', 'Es+Co', '0123', 'mn', YT + 'watch?v=G9OUDfToG0A'],
     ['Dominada con elevación de rodillas', 'Es+Co', '23', 'bar', YT + 'watch?v=3k6CuDOgg6k'],
     ['Curl concentrado a una mano con pesa rusa', 'Bi', '0123', 'kb', YT + 'watch?v=ik3rx5ncFMI'],
-    ['Curl isométrico a 90° (30 s)', 'Bi', '0123', 'kb', YT + 'watch?v=UUCCPX2CoBU'],
+    ['Iso Hold Single Arm Bicep Curl', 'Bi', '0123', 'kb', YT + 'watch?v=UUCCPX2CoBU'],
     ['Curl a elevación lateral a una mano con pesa rusa', 'HL+Bi', '0123', 'kb', YT + 'watch?v=I5yUufHMVJE']
   ],
   pierna: [
@@ -102,16 +103,16 @@ const EXERCISES = {
     ['Sentadilla con elevación de talones', 'Cu+Ge', '01', '', YT + 'watch?v=rhhShWpEhF8'],
     ['Elevación de talones', 'Ge', '01', '', YT + 'watch?v=Uyg2QR1WAq8'],
     ['Elevación de talones con pesa rusa', 'Ge', '23', 'kb', YT + 'watch?v=AFVCk9s998Y'],
-    ['Sentadilla isométrica (45 s)', 'Cu', '01', '', YT + 'shorts/N2K_KXviL4w'],
+    ['Sentadilla isométrica', 'Cu', '01', '', YT + 'shorts/N2K_KXviL4w'],
     ['Sentadilla búlgara', 'Cu+Gl', '01', '', YT + 'shorts/vNoLabSf5Mk'],
     ['Sentadilla con salto', 'Cu+Ge', '01', '', YT + 'shorts/9hi65bciMdA'],
     ['Sentadilla goblet', 'Cu+Gl', '23', 'kbm', YT + 'shorts/7-80HiXX1K8'],
     ['Zancada hacia atrás goblet', 'Cu+Gl', '23', 'kbm', YT + 'shorts/oU7Z1lSbvA0'],
     ['Peso muerto rumano', 'Gl+Is', '0123', 'kbm', YT + 'shorts/YTg29FfdaQk'],
     ['Sentadilla con elevación de talones + peso', 'Cu+Ge', '23', 'kbm', YT + 'shorts/3wCp6MN2Z_Q'],
-    ['Sentadilla isométrica + peso (45 s)', 'Cu', '23', 'kbm', YT + 'shorts/vfa2G-mKyI8'],
+    ['Sentadilla isométrica + peso', 'Cu', '23', 'kbm', YT + 'shorts/vfa2G-mKyI8'],
     ['Puente de glúteos a una pierna', 'Gl+Co', '01', '', YT + 'shorts/D3VXJN8AR2k'],
-    ['Sentadilla isométrica a una pierna (45 s)', 'Cu', '2', '', YT + 'shorts/V7sM8KtbxRk'],
+    ['Sentadilla isométrica a una pierna', 'Cu', '2', '', YT + 'shorts/V7sM8KtbxRk'],
     ['Puente de glúteos a una pierna + peso', 'Gl+Co', '23', 'kbm', YT + 'shorts/TCAWZbdNroA'],
     ['Swing de pesa rusa', 'Gl+Is', '0123', 'kb', YT + 'shorts/ao4TqSb0zxQ'],
     ['Sentadilla búlgara con peso', 'Cu+Gl', '23', 'kbm', YT + 'shorts/9glgC3gTrg4'],
@@ -124,32 +125,32 @@ const EXERCISES = {
     ['Elevación de talones goblet', 'Ge+Co', '0123', 'kb', YT + 'watch?v=ty9KkLffwKM']
   ],
   core: [
-    ['Plancha lateral con rodillas en piso (45 s)', 'Cs', '0', '', YT + 'shorts/F0mMa36HPxQ'],
-    ['Plancha de rodillas (45 s)', 'Fr', '0', '', YT + 'shorts/DKz50AGu8HE'],
+    ['Plancha lateral con rodillas en piso', 'Cs', '0', '', YT + 'shorts/F0mMa36HPxQ'],
+    ['Plancha de rodillas', 'Fr', '0', '', YT + 'shorts/DKz50AGu8HE'],
     ['Toques de talón', 'Cs', '0', '', YT + 'shorts/Q6-lgOkv1Bo'],
     ['Crunch de 90 grados', 'Fr', '01', '', YT + 'shorts/v4Vf0hbBw4U'],
     ['Toques de pie acostado', 'Fr', '0', '', YT + 'watch?v=yvoIdwwwCpE'],
     ['Crunch inverso con rodillas dobladas', 'Fr', '01', '', YT + 'watch?v=Bf_Bxev3epc'],
     ['Dead bug', 'Fr', '01', '', YT + 'watch?v=bxn9FBrt4-A'],
-    ['Plancha (45 s)', 'Fr', '01', '', YT + 'shorts/ysX1CpHKGCo'],
+    ['Plancha', 'Fr', '01', '', YT + 'shorts/ysX1CpHKGCo'],
     ['Russian twists', 'Cs', '01', '', YT + 'shorts/iFQV6q4xRXM'],
     ['Elevación de piernas (manos en glúteos)', 'Fr', '1', '', YT + 'watch?v=4oYU_1HjbtM'],
-    ['Plancha lateral (45 s)', 'Cs', '01', '', YT + 'shorts/GaugOQIlUPs'],
+    ['Plancha lateral', 'Cs', '01', '', YT + 'shorts/GaugOQIlUPs'],
     ['Elevación de piernas (manos a los lados)', 'Fr', '12', '', YT + 'shorts/rPBOgb4pUs0'],
     ['Elevación de piernas (+ cadera)', 'Fr', '12', '', YT + 'shorts/PfXQJ1-s9A8'],
     ['Crunch inverso', 'Fr', '12', '', YT + 'watch?v=hQ1QoEOojM0'],
     ['Patadas de tijera', 'Fr', '12', '', YT + 'watch?v=5V4CETRga4E'],
-    ['Hollow hold (45 s)', 'Fr', '01', '', YT + 'shorts/YHBp6fvXYcI'],
+    ['Hollow hold', 'Fr', '01', '', YT + 'shorts/YHBp6fvXYcI'],
     ['Plancha con toques de hombro', 'Cs', '12', '', YT + 'shorts/ePIdW-pGUrA'],
     ['Russian twists con pesa rusa', 'Cs', '23', 'kbm', YT + 'shorts/K80odVvPnDk'],
     ['Press Pallof con banda', 'Cs', '0123', 'ban', YT + 'watch?v=qrjDv2wGL4I'],
-    ['Hollow hold + peso (45 s)', 'Fr', '23', 'kbmm', YT + 'shorts/IR7JZPWA8oY'],
+    ['Hollow hold + peso', 'Fr', '23', 'kbmm', YT + 'shorts/IR7JZPWA8oY'],
     ['Crunch de 90 grados + peso', 'Fr', '23', 'kbmm', YT + 'watch?v=TY8NqXVCGLo'],
     ['Dead bug con pesa rusa', 'Fr', '23', 'kbmm', YT + 'watch?v=oGasdDwUWSs'],
-    ['Plancha con peso (45 s)', 'Fr', '23', 'chm', YT + 'shorts/6veVg5Bs9AI'],
+    ['Plancha con peso', 'Fr', '23', 'chm', YT + 'shorts/6veVg5Bs9AI'],
     ['Elevación de rodillas con barra', 'Fr', '23', 'bar', YT + 'shorts/p_-7tJ2wN8U'],
-    ['Plancha estrella (45 s)', 'Cs', '3', '', YT + 'shorts/OfLBgIsyOaw'],
+    ['Plancha estrella', 'Cs', '3', '', YT + 'shorts/OfLBgIsyOaw'],
     ['Elevación de piernas con barra', 'Fr', '3', 'bar', YT + 'shorts/61kcJvPU2zI'],
-    ['Plancha lateral con peso (45 s)', 'Cs', '23', 'kbmm', YT + 'shorts/BCnN6BFgCZM']
+    ['Plancha lateral con peso', 'Cs', '23', 'kbmm', YT + 'shorts/BCnN6BFgCZM']
   ]
 };
