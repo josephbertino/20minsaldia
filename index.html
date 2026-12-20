@@ -381,7 +381,13 @@
   let levels = store.get('levels', []).filter(l => l >= 0 && l <= 3);
   let type = TYPES[store.get('type')] ? store.get('type') : 'push';
   let hist = store.get('hist', {});
+  // Reto 20 is stateless: nothing about it is saved, and every page load gives a new one.
+  // These two lines clear Reto data saved by earlier versions.
+  if (hist.reto) { delete hist.reto; store.set('hist', hist); }
   let routine = store.get('routine', null);
+  if (routine && routine.type === 'reto') routine = null;
+  const saveRoutine = () => routine.type === 'reto'
+    ? localStorage.removeItem('20min.routine') : store.set('routine', routine);
 
   // ======================================================================
   // Generator
@@ -438,39 +444,37 @@
   // Reto 20: one Pull, one Push, one Pierna exercise. Reps follow the guide's own example order
   // (5 pull, 10 push, 15 pierna). A timed hold gets its seconds from the guide instead of reps.
   const RETO_REPS = { pull: 5, push: 10, pierna: 15 };
-  function pickReto(cat, used, avoid) {
+  function pickReto(cat, used = new Set()) {
     const pool = LIB[cat].filter(e => hasGear(e) && !used.has(e.key));
-    const c = [pool.filter(e => lvOk(e) && !avoid.has(e.key)), pool.filter(lvOk), nearest(pool)].find(a => a.length);
+    const c = [pool.filter(lvOk), nearest(pool)].find(a => a.length);
     const e = pick(c);
     return Object.assign({ key: e.key, slot: cat, adj: lvOk(e) ? '' : 'level' },
       e.iso ? { secs: e.secs } : { reps: RETO_REPS[cat] });
   }
-  function genReto() {
-    const avoid = new Set((hist.reto && hist.reto.ids) || []), used = new Set();
-    return { type: 'reto', items: ['pull', 'push', 'pierna'].map(cat => pickReto(cat, used, avoid)) };
-  }
+  const genReto = () => ({ type: 'reto', items: ['pull', 'push', 'pierna'].map(cat => pickReto(cat)) });
   const genCindy = () => ({ type: 'cindy', items: [
     { key: 'pull|Dominada', reps: 5 }, { key: 'push|Flexión normal', reps: 10 }, { key: 'pierna|Sentadilla', reps: 15 }
   ] });
 
   function generate() {
     routine = type === 'cindy' ? genCindy() : type === 'reto' ? genReto() : genStrength(type);
-    store.set('routine', routine);
+    saveRoutine();
   }
   function swapItem(i) {
     const it = routine.items[i], used = new Set(routine.items.map(x => x.key));
-    const n = routine.type === 'reto' ? pickReto(it.slot, used, new Set()) : choose(it.slot, routine.type, routine.zone, used, new Set());
+    const n = routine.type === 'reto' ? pickReto(it.slot, used) : choose(it.slot, routine.type, routine.zone, used, new Set());
     if (!n) return;
     routine.items[i] = n;
-    store.set('routine', routine);
+    saveRoutine();
     build(); render();
   }
   function commit() {
-    if (routine.committed) return;
+    if (routine.type === 'reto' || routine.committed) return;
     routine.committed = true;
     hist[routine.type] = { opt: routine.opt, ids: routine.items.map(i => i.key) };
     if (routine.zone && routine.items.some(i => i.slot === 'Co')) hist.zone = routine.zone;
-    store.set('hist', hist); store.set('routine', routine);
+    store.set('hist', hist);
+    saveRoutine();
   }
   const validRoutine = r => r && TYPES[r.type] && Array.isArray(r.items) && r.items.length && r.items.every(i => BYKEY[i.key]);
 
