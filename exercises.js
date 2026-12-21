@@ -15,8 +15,7 @@
 // Levels     Digits: 0 Principiante, 1 Int. Bajo, 2 Int. Alto, 3 Experto. '123' = Int. Bajo to Experto.
 // Equipment  ''      Ninguno                    nom    Ninguno (o mancuernas)
 //            kb      Pesa rusa                  kbmn   Pesa rusa o mancuernas
-//            kb2     2 pesas rusas o mancuernas mn     Mancuernas
-//            silla   Silla
+//            mn      Mancuernas                 silla  Silla
 //            chm     Chaleco con peso           ban    Banda de resistencia
 //            bar     Barra de dominadas         barch  Barra + chaleco
 //            mesa    Barra o escritorio firme
@@ -39,26 +38,26 @@ const EXERCISES = {
     ['Flexión normal', 'PE+TR', '01', '', YT + 'shorts/cWrJFIdTje0'],
     ['Flexión abierta', 'PE', '01', '', YT + 'shorts/QcibV6-RWwg'],
     ['Flexión diamante', 'TR', '01', '', YT + 'shorts/bZJW_GR9jUk'],
-    ['Flexión en pica con rodillas', 'HF+TR', '1', '', YT + 'shorts/rluAxBrb9VY'],
     ['Elevaciones frontales con mancuernas', 'HF', '0123', 'mn', YT + 'watch?v=xagEKj2yDc8'],
-    ['Press de hombro con mancuernas', 'HF+TR', '0123', 'mn', YT + 'shorts/UcakkCPy-rk'],
     ['Elevaciones frontales con pesa rusa', 'HF', '0123', 'kb', YT + 'shorts/x2xfiBGRQ6c'],
+    ['Press de hombro con mancuernas', 'HF+TR', '0123', 'mn', YT + 'shorts/UcakkCPy-rk'],
+    ['Press de hombro con pesa rusa', 'HF+TR', '0123', 'kb', YT + 'shorts/wEDrFiuzzrs'],
     ['Press de pecho de pie', 'PE+HF', '0123', 'kb', YT + 'shorts/dMg2AzoEt_w'],
-    ['Press de pecho con 1 pesa rusa', 'PE+TR', '0123', 'kb', YT + 'shorts/CXNhE6vnE-E'],
+    ['Press de pecho unilateral con pesa rusa', 'PE+TR', '0123', 'kb', YT + 'shorts/CXNhE6vnE-E'],
+    ['Press de pecho con agarre de presión (pesa rusa)', 'PE', '0123', 'kb', YT + 'shorts/bcLoDQuB_KI'],
     ['Extensión de tríceps con pesa rusa', 'TR', '0123', 'kb', YT + 'shorts/RvPRg5JieeA'],
     ['Pec fly en piso con mancuernas', 'PE', '0123', 'mn', YT + 'shorts/p0pBpLZ_d18'],
-    ['Press de hombro con pesa rusa', 'HF+TR', '0123', 'kb', YT + 'shorts/wEDrFiuzzrs'],
-    ['Elevación frontal isométrica con pesa rusa (hold)', 'HF', '0123', 'kb', YT + 'watch?v=7Bg8_IPzTyo'],
-    ['Elevación frontal isométrica con pesa rusa', 'HF', '0123', 'kb', YT + 'shorts/h9xfpTrAvkE'],
-    ['Press de piso con agarre de presión (pesa rusa)', 'PE', '0123', 'kb', YT + 'shorts/bcLoDQuB_KI'],
+    ['Elevación frontal isométrica con mancuernas', 'HF', '0123', 'mn', YT + 'watch?v=7Bg8_IPzTyo'],
+    ['Elevación frontal isométrica con pesa rusa', 'HF', '0123', 'kb', YT + 'shorts/nXlVZMTxqXU'],
     ['Plancha alta a baja', 'TR+CO', '12', '', YT + 'shorts/xmaeU-JozaI'],
+    ['Flexión en pica con rodillas', 'HF+TR', '1', '', YT + 'shorts/rluAxBrb9VY'],
     ['Flexión en pica', 'HF+TR', '23', '', YT + 'shorts/plRzSDRd4Qs'],
-    ['Flexión normal con peso', 'PE+TR', '23', 'chm', YT + 'watch?v=rdpMZOr2Ars'],
-    ['Flexión abierta con peso', 'PE', '23', 'chm', YT + 'shorts/z-8EP58LYOY'],
-    ['Flexión diamante con peso', 'TR', '23', 'chm', YT + 'shorts/xTxK8rhMX10'],
+    ['Flexión en pica con pies elevados', 'HF+TR', '3', '', YT + 'shorts/xk4NBMP1IJM'],
+    ['Flexión normal con chaleco', 'PE+TR', '23', 'chm', YT + 'watch?v=rdpMZOr2Ars'],
+    ['Flexión abierta con chaleco', 'PE', '23', 'chm', YT + 'shorts/z-8EP58LYOY'],
+    ['Flexión diamante con chaleco', 'TR', '23', 'chm', YT + 'shorts/xTxK8rhMX10'],
     ['Flexión de esfinge', 'TR+CO', '23', '', YT + 'shorts/JvG2Kt2GgGs'],
     ['Flexión declinada (pies en la silla)', 'PE+HF', '23', 'silla', YT + 'shorts/x3XztsyxHp4'],
-    ['Flexión en pica con pies elevados', 'HF+TR', '3', '', YT + 'shorts/xk4NBMP1IJM'],
     ['Flexión de arquero', 'PE+TR', '3', '', YT + 'shorts/Ebu9H5yQEbY']
   ],
   pull: [
@@ -70,7 +69,7 @@ const EXERCISES = {
     ['Elevaciones laterales con mancuernas', 'HL', '0123', 'mn', YT + 'watch?v=NX4twx9uRok'],
     ['Curl de bíceps elevado con mancuernas', 'HL+BI', '0123', 'mn', YT + 'watch?v=mmH9fT6YRas'],
     ['Remo inclinado con pesa rusa', 'ES+BI', '0123', 'kb', YT + 'watch?v=vjM-TVScoao'],
-    ['Elevación lateral con pesas', 'HL', '0123', 'kb2', YT + 'shorts/zBqZqAjCnR4'],
+    ['Elevación lateral con pesas', 'HL', '0123', 'mn', YT + 'shorts/zBqZqAjCnR4'],
     ['Horn curl', 'BI', '0123', 'kb', YT + 'shorts/1naOMuRpNqA'],
     ['Curl con bandas', 'BI', '0123', 'ban', YT + 'watch?v=eBXEQ3v8fSY'],
     ['Pullover', 'ES', '0123', 'kb', YT + 'shorts/96STTfPthqQ'],
@@ -88,7 +87,7 @@ const EXERCISES = {
     ['Remo invertido (piernas estiradas)', 'ES+BI', '12', 'mesa', YT + 'watch?v=cczgGh3YdWE'],
     ['Dominada supinada', 'ES+BI', '2', 'bar', YT + 'shorts/P-ewAI7ns5E'],
     ['Remo invertido (piernas elevadas)', 'ES+BI', '2', 'mesa', YT + 'watch?v=8grT7NqpOxw'],
-    ['Remo en plancha', 'ES+CO', '23', 'kb2', YT + 'shorts/w9YWgj3r-kI'],
+    ['Remo en plancha', 'ES+CO', '23', 'mn', YT + 'shorts/w9YWgj3r-kI'],
     ['Dominada con peso', 'ES+BI', '23', 'barch', YT + 'shorts/aLBlVXR8j08'],
     ['Remo renegado a una mano con pesa rusa', 'ES+CO', '23', 'kb', YT + 'shorts/6rWeJh_e2jA'],
     ['Dominada con elevación de rodillas', 'ES+CO', '23', 'bar', YT + 'watch?v=3k6CuDOgg6k']
