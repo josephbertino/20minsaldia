@@ -11,7 +11,7 @@
 //            Slots used by each day:
 //              Push:   Pe+Tr, Pe+HF, Pe, Tr, Tr+Co, HF, HF+Tr
 //              Pull:   Es+Bi, Es+Co, Es, Bi, HL, HL+Bi
-//              Pierna: Cu+Gl, Cu+Ge, Cu, Gl+Is, Gl+Co, Ge+Co
+//              Pierna: Cu+Gl, Cu+Ge, Cu, Gl+Is, Gl+Co, Ge, Ge+Co
 // Levels     Digits: 0 Principiante, 1 Int. Bajo, 2 Int. Alto, 3 Experto. '123' = Int. Bajo to Experto.
 // Equipment  ''      Ninguno                    nom    Ninguno (o mancuernas)
 //            kb      Pesa rusa                  kbm    Pesa rusa
