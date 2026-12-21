@@ -16,9 +16,8 @@
 // Equipment  ''      Ninguno                    nom    Ninguno (o mancuernas)
 //            kb      Pesa rusa                  kbmn   Pesa rusa o mancuernas
 //            mn      Mancuernas                 silla  Silla
-//            chm     Chaleco con peso           ban    Banda de resistencia
+//            chm     Chaleco con peso           mesa    Barra o escritorio firme
 //            bar     Barra de dominadas         barch  Barra + chaleco
-//            mesa    Barra o escritorio firme
 // Video      YT + 'shorts/...' is short for https://www.youtube.com/shorts/...
 //            For any other site, write the full address in quotes.
 //
@@ -62,35 +61,29 @@ const EXERCISES = {
   ],
   pull: [
     ['Ángeles invertidos', 'ES', '01', '', YT + 'shorts/04RaU03kgEI'],
-    ['Superman con jalón', 'ES+CO', '01', 'nom', YT + 'watch?v=XMvTVF6IqP0'],
+    ['Superman (mancuernas opcional)', 'ES+CO', '0123', 'nom', YT + 'watch?v=XMvTVF6IqP0'],
     ['Dominada', 'ES+BI', '01', 'bar', YT + 'shorts/BT3CSQKeEww'],
-    ['Remo invertido (piernas dobladas)', 'ES+BI', '1', 'mesa', YT + 'watch?v=Eh5FY4dpC3c'],
+    ['Dominada con chaleco', 'ES+BI', '23', 'barch', YT + 'shorts/aLBlVXR8j08'],
+    ['Dominada con elevación de rodillas', 'ES+CO', '23', 'bar', YT + 'watch?v=3k6CuDOgg6k'],
+    ['Dominada supinada', 'ES+BI', '23', 'bar', YT + 'shorts/P-ewAI7ns5E'],
+    ['Remo invertido (piernas dobladas)', 'ES+BI', '12', 'mesa', YT + 'watch?v=Eh5FY4dpC3c'],
+    ['Remo invertido (piernas elevadas)', 'ES+BI', '23', 'mesa', YT + 'watch?v=8grT7NqpOxw'],
     ['Dominadas negativas', 'ES+BI', '1', 'bar', YT + 'shorts/0ZP86cDHXnM'],
-    ['Elevaciones laterales con mancuernas', 'HL', '0123', 'mn', YT + 'watch?v=NX4twx9uRok'],
+    ['Elevaciones laterales a dobles manos', 'HL', '0123', 'mn', YT + 'watch?v=XPPfnSEATJA'],
+    ['Elevación lateral a una mano', 'HL', '0123', 'kbmn', YT + 'shorts/0ft9b4kExh8'],
     ['Curl de bíceps elevado con mancuernas', 'HL+BI', '0123', 'mn', YT + 'watch?v=mmH9fT6YRas'],
+    ['Curl de bíceps elevado', 'HL+BI', '0123', 'kbmn', YT + 'watch?v=mmH9fT6YRas'],
     ['Remo inclinado con pesa rusa', 'ES+BI', '0123', 'kb', YT + 'watch?v=vjM-TVScoao'],
-    ['Elevación lateral con pesas', 'HL', '0123', 'mn', YT + 'shorts/zBqZqAjCnR4'],
+    ['Remo inclinado a una mano', 'ES+BI', '0123', 'kb', YT + 'shorts/cBbkLv3ZcDs'],
     ['Horn curl', 'BI', '0123', 'kb', YT + 'shorts/1naOMuRpNqA'],
-    ['Curl con bandas', 'BI', '0123', 'ban', YT + 'watch?v=eBXEQ3v8fSY'],
     ['Pullover', 'ES', '0123', 'kb', YT + 'shorts/96STTfPthqQ'],
     ['Remo vertical con pesa rusa', 'HL', '0123', 'kb', YT + 'shorts/6ARhwq3_2ws'],
     ['Halo con pesa rusa', 'HL', '0123', 'kb', YT + 'shorts/vPCAP-rHUR0'],
-    ['Remo inclinado a una mano', 'ES+BI', '0123', 'kb', YT + 'shorts/cBbkLv3ZcDs'],
-    ['Elevación lateral con banda', 'HL', '0123', 'ban', YT + 'watch?v=F_VNJ0busKc'],
-    ['Curl de bíceps elevado', 'HL+BI', '0123', 'kbmn', YT + 'watch?v=mmH9fT6YRas'],
-    ['Elevación lateral a una mano con pesa rusa', 'HL', '0123', 'kb', YT + 'watch?v=D3K6acqhHpQ'],
-    ['Elevación lateral inclinada con pesa rusa', 'HL', '0123', 'kb', YT + 'watch?v=iywNsBvOY-g'],
-    ['Superman con mancuernas', 'ES+CO', '0123', 'mn', YT + 'watch?v=G9OUDfToG0A'],
-    ['Curl concentrado a una mano con pesa rusa', 'BI', '0123', 'kb', YT + 'watch?v=ik3rx5ncFMI'],
-    ['Iso Hold Single Arm Bicep Curl', 'BI', '0123', 'kb', YT + 'watch?v=UUCCPX2CoBU'],
-    ['Curl a elevación lateral a una mano con pesa rusa', 'HL+BI', '0123', 'kb', YT + 'watch?v=I5yUufHMVJE'],
-    ['Remo invertido (piernas estiradas)', 'ES+BI', '12', 'mesa', YT + 'watch?v=cczgGh3YdWE'],
-    ['Dominada supinada', 'ES+BI', '2', 'bar', YT + 'shorts/P-ewAI7ns5E'],
-    ['Remo invertido (piernas elevadas)', 'ES+BI', '2', 'mesa', YT + 'watch?v=8grT7NqpOxw'],
-    ['Remo en plancha', 'ES+CO', '23', 'mn', YT + 'shorts/w9YWgj3r-kI'],
-    ['Dominada con peso', 'ES+BI', '23', 'barch', YT + 'shorts/aLBlVXR8j08'],
-    ['Remo renegado a una mano con pesa rusa', 'ES+CO', '23', 'kb', YT + 'shorts/6rWeJh_e2jA'],
-    ['Dominada con elevación de rodillas', 'ES+CO', '23', 'bar', YT + 'watch?v=3k6CuDOgg6k']
+    ['Curl concentrado a una mano con pesa rusa', 'BI', '0123', 'kb', YT + 'watch?v=OfgQrQCLJsk&t=17'],
+    ['Iso Hold Single Arm Bicep Curl', 'BI', '0123', 'mn', YT + 'watch?v=UUCCPX2CoBU'],
+    ['Curl a elevación lateral', 'HL+BI', '0123', 'mn', YT + 'watch?v=I5yUufHMVJE'],
+    ['Remo renegado', 'ES+CO', '123', 'kbmn', YT + 'shorts/6rWeJh_e2jA'],
+    ['Up, Side to Side, and Over with Kettlebell', 'BI+ES+CO', '23', 'kb', 'https://www.instagram.com/p/DgoqdAUSaQe/']
   ],
   pierna: [
     ['Sentadilla asistida con silla', 'CU+GL', '0', 'silla', YT + 'shorts/0cR3trxOgAY'],
@@ -135,7 +128,6 @@ const EXERCISES = {
     ['Plancha lateral', 'CS', '01', '', YT + 'shorts/GaugOQIlUPs'],
     ['Hollow hold', 'FR', '01', '', YT + 'shorts/YHBp6fvXYcI'],
     ['Elevación de piernas (manos en glúteos)', 'FR', '1', '', YT + 'watch?v=4oYU_1HjbtM'],
-    ['Press Pallof con banda', 'CS', '0123', 'ban', YT + 'watch?v=qrjDv2wGL4I'],
     ['Elevación de piernas (manos a los lados)', 'FR', '12', '', YT + 'shorts/rPBOgb4pUs0'],
     ['Elevación de piernas (+ cadera)', 'FR', '12', '', YT + 'shorts/PfXQJ1-s9A8'],
     ['Crunch inverso', 'FR', '12', '', YT + 'watch?v=hQ1QoEOojM0'],
