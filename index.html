@@ -271,8 +271,8 @@
   // ======================================================================
   const LEVELS = ['Principiante', 'Int. Bajo', 'Int. Alto', 'Experto'];
   const MUSCLES = {
-    Pe: 'Pecho', Tr: 'Tríceps', HF: 'Hombro (F)', HL: 'Hombro (L)', Bi: 'Bíceps', Es: 'Espalda', Co: 'Core',
-    Cu: 'Cuádriceps', Gl: 'Glúteos', Is: 'Isquiotibiales', Ge: 'Gemelos', Fr: 'Core · Frente', Cs: 'Core · Costados'
+    PE: 'Pecho', TR: 'Tríceps', HF: 'Hombro (F)', HL: 'Hombro (L)', BI: 'Bíceps', ES: 'Espalda', CO: 'Core',
+    CU: 'Cuádriceps', GL: 'Glúteos', IS: 'Isquiotibiales', GE: 'Gemelos', FR: 'Core · Frente', CS: 'Core · Costados'
   };
   // equipment code -> [label, alternatives (any one set of items is enough)]
   const EQUIP = {
@@ -354,13 +354,13 @@
   });
 
   // Distributions: three options per day, adapted from the guide's table (sección 4.2).
-  // 'Co' = one exercise from the Core library. On Push, Pull and Pierna, exercise 3 always includes Core.
+  // 'CO' = one exercise from the Core library. On Push, Pull and Pierna, exercise 3 always includes Core.
   const TPL = {
-    push:   [['Pe+Tr', 'HF+Tr', 'Co', 'Pe', 'HF+Tr'], ['Pe+Tr', 'HF', 'Co', 'HF+Tr', 'Pe'], ['Pe+HF', 'Tr', 'Tr+Co', 'Pe', 'HF']],
-    pull:   [['Es+Bi', 'HL', 'Co', 'Es+Bi', 'HL'], ['Es+Bi', 'HL', 'Es+Co', 'Bi', 'HL'], ['Es+Bi', 'HL+Bi', 'Co', 'Es', 'HL']],
-    pierna: [['Gl+Is', 'Cu', 'Co', 'Ge', 'Gl+Is'], ['Gl+Is', 'Cu+Ge', 'Gl+Co', 'Cu', 'Gl+Is'], ['Cu+Gl', 'Gl+Is', 'Ge+Co', 'Cu', 'Gl+Is']],
-    // Core day: every slot comes from the Core library. Fr = Frente, Cs = Costados.
-    core:   [['Fr', 'Cs', 'Fr', 'Cs', 'Fr'], ['Cs', 'Fr', 'Cs', 'Fr', 'Cs'], ['Fr', 'Cs', 'Fr', 'Fr', 'Cs']]
+    push:   [['PE+TR', 'HF+TR', 'CO', 'PE', 'HF+TR'], ['PE+TR', 'HF', 'CO', 'HF+TR', 'PE'], ['PE+HF', 'TR', 'TR+CO', 'PE', 'HF']],
+    pull:   [['ES+BI', 'HL', 'CO', 'ES+BI', 'HL'], ['ES+BI', 'HL', 'ES+CO', 'BI', 'HL'], ['ES+BI', 'HL+BI', 'CO', 'ES', 'HL']],
+    pierna: [['GL+IS', 'CU', 'CO', 'GE', 'GL+IS'], ['GL+IS', 'CU+GE', 'GL+CO', 'CU', 'GL+IS'], ['CU+GL', 'GL+IS', 'GE+CO', 'CU', 'GL+IS']],
+    // Core day: every slot comes from the Core library. FR = Frente, CS = Costados.
+    core:   [['FR', 'CS', 'FR', 'CS', 'FR'], ['CS', 'FR', 'CS', 'FR', 'CS'], ['FR', 'CS', 'FR', 'FR', 'CS']]
   };
   const WARM_UPPER = 'https://www.instagram.com/reel/DdtvKa0x4_M/';
   const WARM_LEGS = YT + 'shorts/VHkqEiJvtHQ';
@@ -386,6 +386,12 @@
   if (hist.reto) { delete hist.reto; store.set('hist', hist); }
   let routine = store.get('routine', null);
   if (routine && routine.type === 'reto') routine = null;
+  // Muscle codes used to be mixed case ('Cu', 'Fr'). Convert ones saved by earlier versions.
+  if (hist.zone && hist.zone !== hist.zone.toUpperCase()) { hist.zone = hist.zone.toUpperCase(); store.set('hist', hist); }
+  if (routine && TPL[routine.type] && Array.isArray(routine.items)) {
+    if (routine.zone) routine.zone = routine.zone.toUpperCase();
+    routine.items.forEach(i => { if (i.slot) i.slot = i.slot.toUpperCase(); });
+  }
   const saveRoutine = () => routine.type === 'reto'
     ? localStorage.removeItem('20min.routine') : store.set('routine', routine);
 
@@ -404,16 +410,16 @@
   function choose(slot, cat, zone, used, avoid) {
     const free = a => a.filter(e => !used.has(e.key));
     let tiers;
-    if (slot === 'Co') {
+    if (slot === 'CO') {
       const all = free(LIB.core.filter(hasGear)), z = all.filter(e => e.m[0] === zone);
       tiers = [z.filter(e => lvOk(e) && !avoid.has(e.key)), z.filter(lvOk),
                all.filter(e => lvOk(e) && !avoid.has(e.key)), all.filter(lvOk), nearest(z), nearest(all)];
     } else {
       const want = slot.split('+'), pool = LIB[cat].filter(hasGear);
       const exact = free(pool.filter(e => sameSet(e.m, want)));
-      // A combined Core slot (e.g. Ge+Co) with nothing available uses the Core library, so it always includes Core.
-      if (!exact.length && want.includes('Co')) {
-        const co = choose('Co', cat, zone, used, avoid);
+      // A combined Core slot (e.g. GE+CO) with nothing available uses the Core library, so it always includes Core.
+      if (!exact.length && want.includes('CO')) {
+        const co = choose('CO', cat, zone, used, avoid);
         if (co) return Object.assign(co, { slot });
       }
       const near = free(pool.filter(e => e.m.some(x => want.includes(x))));
@@ -423,12 +429,12 @@
     const c = tiers.find(a => a.length);
     if (!c) return null;
     const e = pick(c);
-    const adj = !lvOk(e) ? 'level' : (slot !== 'Co' && !sameSet(e.m, slot.split('+')) ? 'muscle' : '');
+    const adj = !lvOk(e) ? 'level' : (slot !== 'CO' && !sameSet(e.m, slot.split('+')) ? 'muscle' : '');
     return { key: e.key, slot, adj };
   }
 
   const nextOpt = t => hist[t] && hist[t].opt != null ? (hist[t].opt + 1) % 3 : 0;
-  const nextZone = () => hist.zone === 'Fr' ? 'Cs' : 'Fr';
+  const nextZone = () => hist.zone === 'FR' ? 'CS' : 'FR';
 
   function genStrength(t) {
     const opt = nextOpt(t), zone = nextZone();
@@ -472,7 +478,7 @@
     if (routine.type === 'reto' || routine.committed) return;
     routine.committed = true;
     hist[routine.type] = { opt: routine.opt, ids: routine.items.map(i => i.key) };
-    if (routine.zone && routine.items.some(i => i.slot === 'Co')) hist.zone = routine.zone;
+    if (routine.zone && routine.items.some(i => i.slot === 'CO')) hist.zone = routine.zone;
     store.set('hist', hist);
     saveRoutine();
   }
