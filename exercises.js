@@ -83,7 +83,7 @@ const EXERCISES = {
     ['Iso Hold Single Arm Bicep Curl', 'BI', '0123', 'mn', YT + 'watch?v=UUCCPX2CoBU'],
     ['Curl a elevación lateral', 'HL+BI', '0123', 'mn', YT + 'watch?v=I5yUufHMVJE'],
     ['Remo renegado', 'ES+CO', '123', 'kbmn', YT + 'shorts/6rWeJh_e2jA'],
-    ['Up, Side to Side, and Over with Kettlebell', 'BI+ES+CO', '23', 'kb', 'https://www.instagram.com/p/DgoqdAUSaQe/']
+    ['Up, Side to Side, and Over with Kettlebell', 'BI+ES', '23', 'kb', 'https://www.instagram.com/p/DgoqdAUSaQe/']
   ],
   pierna: [
     ['Sentadilla asistida con silla', 'CU+GL', '0', 'silla', YT + 'shorts/0cR3trxOgAY'],
